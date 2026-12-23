@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#6E0D25"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#C59B27" stroke-width="14"/>
+  <text x="256" y="295" font-family="Georgia, serif" font-size="185" font-weight="bold" fill="#F4E6C1" text-anchor="middle">VA</text>
+  <text x="256" y="385" font-family="Segoe UI, sans-serif" font-size="42" font-weight="bold" fill="#C59B27" text-anchor="middle" letter-spacing="4">TEACHER v6</text>
+</svg>

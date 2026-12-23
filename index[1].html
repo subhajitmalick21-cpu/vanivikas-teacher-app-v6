@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#6E0D25" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<title>VaniVikas Academy — Teacher App v6 (Permanent Backup)</title>
+<style>
+  :root {
+    --maroon: #6E0D25;
+    --dark-maroon: #4A0818;
+    --gold: #C59B27;
+    --light-gold: #F4E6C1;
+    --cream: #FDF8EE;
+    --soft-cream: #FAF1DE;
+    --white: #FFFFFF;
+    --text: #221612;
+    --muted: #5C4A42;
+    --border: #DEC99B;
+    --green-bg: #E6F4EA;
+    --green-txt: #137333;
+    --blue: #1565C0;
+    --blue-dark: #0D47A1;
+    --blue-bg: #E8F0FE;
+    --amber-bg: #FEF7E0;
+    --amber-txt: #B06000;
+    --red-bg: #FCE8E6;
+    --red-txt: #C5221F;
+    --sci-bg: #E6F2F5;
+    --sci-txt: #10424D;
+    --eng-bg: #FBF0D9;
+    --eng-txt: #6B4700;
+    --art-bg: #F5E6EA;
+    --art-txt: #5E0B20;
+    --shadow: 0 3px 12px rgba(74, 8, 24, 0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--cream); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* Buttons */
+  .btn {
+    border: none; border-radius: 6px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn-gold { background: var(--gold); color: var(--dark-maroon); }
+  .btn-gold:hover { background: #d6ab32; }
+  .btn-maroon { background: var(--maroon); color: var(--white); }
+  .btn-maroon:hover { background: var(--dark-maroon); }
+  .btn-blue, .btn-sms { background: var(--blue); color: var(--white); }
+  .btn-blue:hover, .btn-sms:hover { background: var(--blue-dark); }
+  .btn-copy { background: var(--soft-cream); color: var(--dark-maroon); border: 1px solid var(--gold); }
+  .btn-copy:hover { background: var(--light-gold); }
+  .btn-light { background: rgba(255,255,255,0.15); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+  .btn-light:hover { background: rgba(255,255,255,0.28); }
+  .btn-outline { background: var(--white); color: var(--maroon); border: 1px solid var(--maroon); }
+  .btn-outline:hover { background: var(--soft-cream); }
+  .btn-danger { background: var(--red-bg); color: var(--red-txt); border: 1px solid #f5c2c0; }
+  .btn-danger:hover { background: #f8d7d5; }
+  .btn-sm { padding: 4px 8px; font-size: 0.74rem; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--dark-maroon), var(--maroon));
+    color: var(--white); padding: 13px 20px; border-bottom: 4px solid var(--gold);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .brand h1 { font-family: Georgia, serif; font-size: 1.42rem; color: var(--light-gold); }
+  .brand p { font-size: 0.8rem; color: #f5e9d3; margin-top: 2px; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  main { max-width: 1480px; width: 100%; margin: 0 auto; padding: 16px 20px; flex: 1; }
+
+  /* Backup Banner */
+  .backup-banner {
+    background: var(--blue-bg); border: 1px solid #90CAF9; color: var(--blue-dark);
+    padding: 9px 14px; border-radius: 8px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.82rem;
+  }
+
+  /* Summary Cards */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 11px; margin-bottom: 14px; }
+  .stat-card {
+    background: var(--white); border: 1px solid var(--border); border-left: 5px solid var(--maroon);
+    border-radius: 8px; padding: 11px 14px; box-shadow: var(--shadow);
+  }
+  .stat-card.gold { border-left-color: var(--gold); }
+  .stat-card.green { border-left-color: #137333; }
+  .stat-card.amber { border-left-color: #B06000; }
+  .stat-card.red { border-left-color: #C5221F; }
+  .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.45px; color: var(--muted); font-weight: 700; }
+  .stat-value { font-size: 1.35rem; font-weight: 800; color: var(--dark-maroon); margin-top: 2px; }
+  .stat-card.green .stat-value { color: var(--green-txt); }
+  .stat-card.amber .stat-value { color: var(--amber-txt); }
+  .stat-card.red .stat-value { color: var(--red-txt); }
+  .stat-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 13px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .tab-btn {
+    padding: 7px 12px; border-radius: 6px 6px 0 0; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--maroon); color: var(--white); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Toolbars & Cards */
+  .toolbar {
+    background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
+    gap: 9px; align-items: center; justify-content: space-between; box-shadow: var(--shadow);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .filters input, .filters select { width: auto; }
+  .info-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .info-card h3 { font-family: Georgia, serif; font-size: 1.05rem; color: var(--maroon); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--dark-maroon); }
+  input[type="text"], input[type="number"], input[type="tel"], input[type="date"], input[type="url"], input[type="email"], select, textarea {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 0.86rem; background: var(--white); color: var(--text); width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--maroon); }
+
+  /* PDF Cards */
+  .pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .pdf-card {
+    background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--maroon);
+    border-radius: 8px; padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .pdf-card h4 { color: var(--dark-maroon); font-size: 0.95rem; line-height: 1.35; }
+  .pdf-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Tables with sticky headers & frozen columns */
+  .table-wrap {
+    background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+    overflow: auto; max-height: 62vh; box-shadow: var(--shadow); position: relative;
+  }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 960px; }
+  thead th {
+    position: sticky; top: 0; z-index: 3; background: var(--maroon); color: var(--white);
+    padding: 10px 8px; text-align: left; font-size: 0.74rem; text-transform: uppercase;
+    letter-spacing: 0.35px; white-space: nowrap; border-bottom: 2px solid var(--gold);
+  }
+  tbody td { padding: 8px 8px; border-bottom: 1px solid #efe4cc; font-size: 0.83rem; vertical-align: middle; background: var(--white); }
+  tbody tr:nth-child(even) td { background: #fdfaf3; }
+  tbody tr:hover td { background: var(--soft-cream); }
+
+  .sticky-col-1 { position: sticky; left: 0; z-index: 2; min-width: 78px; max-width: 78px; }
+  .sticky-col-2 { position: sticky; left: 78px; z-index: 2; min-width: 160px; box-shadow: 2px 0 5px rgba(74,8,24,0.08); }
+  thead th.sticky-col-1, thead th.sticky-col-2 { z-index: 5; background: var(--dark-maroon); }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; user-select: none; }
+  .badge-click { cursor: pointer; }
+  .badge-paid { background: var(--green-bg); color: var(--green-txt); border: 1px solid #c6e6ce; }
+  .badge-partial { background: var(--amber-bg); color: var(--amber-txt); border: 1px solid #f4dfa0; }
+  .badge-due { background: var(--red-bg); color: var(--red-txt); border: 1px solid #f5c2c0; }
+  .badge-class { background: var(--light-gold); color: var(--dark-maroon); }
+  .badge-shift { background: var(--blue-bg); color: var(--blue-dark); }
+  .badge-board { background: #F1EAF5; color: #5B2C6F; }
+  .badge-roll { background: #EFEFEF; color: #333; }
+
+  /* Timetable */
+  .tt-day { background: var(--light-gold) !important; color: var(--dark-maroon); font-weight: 800; text-align: center; }
+  .tt-sci { background: var(--sci-bg) !important; color: var(--sci-txt); text-align: center; line-height: 1.45; }
+  .tt-eng { background: var(--eng-bg) !important; color: var(--eng-txt); text-align: center; line-height: 1.45; }
+  .tt-art { background: var(--art-bg) !important; color: var(--art-txt); text-align: center; line-height: 1.45; }
+  .tt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+  .tt-card {
+    background: var(--white); border: 1px solid var(--gold); border-top: 4px solid var(--dark-maroon);
+    border-radius: 8px; padding: 12px; box-shadow: var(--shadow); font-size: 0.84rem; line-height: 1.5;
+  }
+  .tt-card h4 { color: var(--maroon); font-size: 0.83rem; margin-bottom: 4px; text-transform: uppercase; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(34,22,18,0.6); display: none;
+    align-items: center; justify-content: center; padding: 14px; z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--white); border: 2px solid var(--gold); border-radius: 10px;
+    max-width: 720px; width: 100%; padding: 20px 22px; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .modal-header h2 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--maroon); }
+  .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  /* Receipt */
+  .receipt-box { border: 2.5px solid var(--maroon); border-radius: 8px; padding: 20px 22px; background: var(--cream); }
+  .receipt-head { text-align: center; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 14px; }
+  .receipt-head h3 { font-family: Georgia, serif; color: var(--maroon); font-size: 1.45rem; }
+  .receipt-head p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .receipt-tag {
+    display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 14px;
+    background: var(--maroon); color: var(--light-gold); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.6px;
+  }
+  .receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 0.86rem; margin-bottom: 12px; }
+  .receipt-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding: 6px 0; font-size: 0.9rem; }
+  .receipt-total { display: flex; justify-content: space-between; padding: 9px 10px; background: var(--soft-cream); border: 1px solid var(--gold); border-radius: 6px; margin-top: 8px; font-weight: 800; }
+  .receipt-sign { display: flex; justify-content: space-between; margin-top: 28px; font-size: 0.8rem; color: var(--muted); }
+  .receipt-sign span { border-top: 1px solid var(--muted); padding-top: 4px; min-width: 135px; text-align: center; }
+
+  .toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: var(--dark-maroon); color: var(--white); border-left: 4px solid var(--gold); padding: 10px 16px; border-radius: 6px; font-size: 0.84rem; }
+
+  footer { text-align: center; padding: 11px; font-size: 0.8rem; color: var(--muted); background: var(--soft-cream); border-top: 1px solid var(--border); }
+
+  @media print {
+    header .header-actions, .tabs, .toolbar, .backup-banner, footer, .no-print, .toast-container { display: none !important; }
+    body { background: #fff !important; }
+    .table-wrap { max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; }
+    .modal-backdrop.open { position: static !important; background: none !important; display: block !important; }
+    .modal-backdrop.open .modal { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+    .modal-backdrop.open .modal-header, .modal-backdrop.open .modal-footer { display: none !important; }
+  }
+  @media (max-width: 640px) {
+    .form-grid, .receipt-grid { grid-template-columns: 1fr; }
+    header { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>VANIVIKAS ACADEMY — TEACHER APP v6</h1>
+    <p>Personal Teacher Edition • Offline SMS • Permanent Backup (<span id="hdrEmail">subhajitmalick21@gmail.com</span>)</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-gold" onclick="openStudentModal()">+ Add Student</button>
+    <button class="btn btn-light" onclick="emailPermanentBackup()">Email Backup</button>
+    <button class="btn btn-light" onclick="exportBackup()">Download JSON</button>
+  </div>
+</header>
+
+<main>
+  <div class="backup-banner no-print">
+    <div>
+      <strong>Permanent Backup Active:</strong> Your data is safely saved locally &amp; auto-merged from all previous versions (v1–v5, combined v2) without deleting anything.
+      <span id="snapshotCountBadge" style="margin-left:6px;font-weight:700;"></span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-blue btn-sm" onclick="emailPermanentBackup()">Email to subhajitmalick21@gmail.com</button>
+      <button class="btn btn-copy btn-sm" onclick="copyBackupJson()">Copy JSON</button>
+    </div>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Students</div><div class="stat-value" id="statTotalStudents">0</div><div class="stat-sub">Classes 5–10</div></div>
+    <div class="stat-card gold"><div class="stat-label">Expected Monthly Fees</div><div class="stat-value" id="statExpectedFees">₹0</div><div class="stat-sub" id="statMonthLabel">Jan 2027</div></div>
+    <div class="stat-card green"><div class="stat-label">Collected (This Mo.)</div><div class="stat-value" id="statCollected">₹0</div><div class="stat-sub" id="statYtdLabel">YTD: ₹0</div></div>
+    <div class="stat-card amber"><div class="stat-label">Net Income (After Exp.)</div><div class="stat-value" id="statNetIncome">₹0</div><div class="stat-sub" id="statExpLabel">Expenses: ₹0</div></div>
+    <div class="stat-card red"><div class="stat-label">Pending Balance</div><div class="stat-value" id="statPending">₹0</div><div class="stat-sub" id="statDueCount">0 due</div></div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('studentsTab', this)">Students (Full Info)</button>
+    <button class="tab-btn" onclick="switchTab('feesTab', this)">Monthly Fees (2027)</button>
+    <button class="tab-btn" onclick="switchTab('pdfsTab', this)">My PDF Library</button>
+    <button class="tab-btn" onclick="switchTab('examsTab', this)">3rd-Sunday Exams</button>
+    <button class="tab-btn" onclick="switchTab('expensesTab', this)">Expenses &amp; Net</button>
+    <button class="tab-btn" onclick="switchTab('smsTab', this)">Offline SMS Center</button>
+    <button class="tab-btn" onclick="switchTab('timetableTab', this)">Timetable (75m)</button>
+    <button class="tab-btn" onclick="switchTab('backupTab', this)">Permanent Backup</button>
+  </div>
+
+  <!-- Tab 1: Students Directory -->
+  <section id="studentsTab" class="tab-panel active">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="text" id="searchStudent" placeholder="Search name, ID, roll, school, phone..." oninput="renderStudents()" style="min-width:220px;" />
+        <select id="filterClass" onchange="renderStudents()">
+          <option value="">All Classes (5–10)</option>
+          <option value="Class 5">Class 5</option><option value="Class 6">Class 6</option>
+          <option value="Class 7">Class 7</option><option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option><option value="Class 10">Class 10</option>
+        </select>
+        <select id="filterShift" onchange="renderStudents()">
+          <option value="">All Shifts</option>
+          <option value="Morning">Morning</option><option value="Evening">Evening</option><option value="Both">Both</option>
+        </select>
+      </div>
+      <div class="filters">
+        <button class="btn btn-gold" onclick="openStudentModal()">+ Add Student</button>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">Print List</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / Roll</th>
+            <th>Student, School &amp; Subjects</th>
+            <th>Class / Shift / Board</th>
+            <th>Parents &amp; Phones</th>
+            <th>Fee</th>
+            <th>Joined / DOB</th>
+            <th>Notes</th>
+            <th class="no-print">Slip, SMS &amp; Edit</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 2: Monthly Fees -->
+  <section id="feesTab" class="tab-panel">
+    <div class="toolbar">
+      <div class="filters">
+        <label style="font-weight:700;color:var(--maroon);font-size:0.84rem;">Summary Month:</label>
+        <select id="activeMonth" onchange="renderAll()"></select>
+        <input type="text" id="searchFeeStudent" placeholder="Filter student..." oninput="renderFees()" />
+      </div>
+      <span style="font-size:0.78rem;color:var(--muted);">Click any month badge to update fee, print slip, Copy SMS, or Auto SMS.</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="feesHead"></thead>
+        <tbody id="feesBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 3: Personal PDF Library -->
+  <section id="pdfsTab" class="tab-panel">
+    <div class="info-card">
+      <h3>Add PDF Study Material / Question Paper</h3>
+      <form onsubmit="addPdf(event)" class="form-grid">
+        <div class="form-group"><label>PDF Title *</label><input type="text" id="pdfTitle" required placeholder="e.g., Class 10 English Grammar Notes" /></div>
+        <div class="form-group"><label>Subject *</label><input type="text" id="pdfSubject" required placeholder="e.g., English / Math / Science" /></div>
+        <div class="form-group">
+          <label>Class *</label>
+          <select id="pdfClass">
+            <option value="All">All Classes (5–10)</option>
+            <option value="Class 5">Class 5</option><option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option><option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option><option value="Class 10">Class 10</option>
+          </select>
+        </div>
+        <div class="form-group"><label>PDF Link (Google Drive / Local / URL) *</label><input type="url" id="pdfUrl" required placeholder="https://drive.google.com/..." /></div>
+        <div class="form-group full"><label>Chapter / Notes Description</label><input type="text" id="pdfDesc" placeholder="Optional chapter details..." /></div>
+        <div class="form-group full" style="align-items:flex-end;"><button type="submit" class="btn btn-maroon">+ Save PDF to Library</button></div>
+      </form>
+    </div>
+    <div class="pdf-grid" id="pdfGrid"></div>
+  </section>
+
+  <!-- Tab 4: 3rd-Sunday Exams -->
+  <section id="examsTab" class="tab-panel">
+    <div class="toolbar">
+      <div class="filters">
+        <label style="font-weight:700;color:var(--maroon);font-size:0.84rem;">Exam Month (3rd Sunday):</label>
+        <select id="examMonth" onchange="renderExams()"></select>
+      </div>
+      <span style="font-size:0.78rem;color:var(--muted);">Auto-saves instantly. Use <b>Copy</b> or <b>SMS</b> to send marks to guardians.</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Student Name</th><th>Class</th><th>Attendance</th><th>Marks</th><th>Remarks</th><th class="no-print">Offline SMS</th></tr></thead>
+        <tbody id="examsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 5: Expenses & Net Income -->
+  <section id="expensesTab" class="tab-panel">
+    <div class="panel-grid">
+      <div class="info-card">
+        <h3>Add Academy Expense</h3>
+        <form onsubmit="addExpense(event)" style="display:flex;flex-direction:column;gap:9px;">
+          <input type="text" id="expTitle" required placeholder="e.g., Xerox / Question Paper Print, Electricity..." />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" id="expAmount" required min="1" placeholder="Amount (₹)" />
+            <input type="date" id="expDate" required />
+          </div>
+          <select id="expCategory">
+            <option value="Printing / Notes">Printing / Notes</option>
+            <option value="Electricity / Utility">Electricity / Utility</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="submit" class="btn btn-maroon">+ Record Expense</button>
+        </form>
+      </div>
+      <div class="info-card">
+        <h3>Expense Log</h3>
+        <div id="expenseList" style="max-height:300px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 6: Offline SMS Center -->
+  <section id="smsTab" class="tab-panel">
+    <div class="info-card">
+      <h3>Offline SMS Notice Sender</h3>
+      <div class="form-grid" style="margin-bottom:8px;">
+        <div class="form-group"><label>Target Class</label>
+          <select id="smsClass" onchange="renderSmsList()">
+            <option value="All">All Classes (5–10)</option>
+            <option value="Class 5">Class 5</option><option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option><option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option><option value="Class 10">Class 10</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Quick Templates</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillHolidayTpl()">Holiday</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillExamTpl()">3rd-Sun Exam</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillFeeTpl()">Fee Reminder</button>
+          </div>
+        </div>
+      </div>
+      <textarea id="smsBody" rows="3" placeholder="Write your SMS notice here..."></textarea>
+      <div style="text-align:right;margin:8px 0 12px;">
+        <button type="button" class="btn btn-copy btn-sm" onclick="copyText(document.getElementById('smsBody').value.trim(), 'SMS text copied!')">Copy Notice Text</button>
+      </div>
+      <div id="smsList" style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <!-- Tab 7: Timetable -->
+  <section id="timetableTab" class="tab-panel">
+    <div class="toolbar"><strong style="color:var(--maroon);">VaniVikas Academy — 75-Minute Master Timetable (2027)</strong><button class="btn btn-outline btn-sm no-print" onclick="window.print()">Print Timetable</button></div>
+    <div class="table-wrap"><table><thead><tr>
+      <th style="text-align:center;">DAY</th>
+      <th style="text-align:center;">MORNING 1<br/><span style="font-weight:400;font-size:0.7rem;">Win 6:45–8:00 | All 6:15–7:30</span></th>
+      <th style="text-align:center;">MORNING 2<br/><span style="font-weight:400;font-size:0.7rem;">Win 8:00–9:15 | All 7:30–8:45</span></th>
+      <th style="text-align:center;">EVENING 1<br/><span style="font-weight:400;font-size:0.7rem;">All Year 4:45–6:00 PM</span></th>
+      <th style="text-align:center;">EVENING 2<br/><span style="font-weight:400;font-size:0.7rem;">All Year 6:00–7:15 PM</span></th>
+    </tr></thead><tbody>
+      <tr><td class="tt-day">Monday</td><td class="tt-sci"><strong>CLASS 9</strong><br/>MATH (40)+PHSC (35)</td><td class="tt-sci"><strong>CLASS 10</strong><br/>MATH (40)+PHSC (35)</td><td class="tt-sci"><strong>CLASS 5&amp;6</strong><br/>MATH (40)+POB (35)</td><td class="tt-sci"><strong>CLASS 7&amp;8</strong><br/>MATH (40)+POB (35)</td></tr>
+      <tr><td class="tt-day">Tuesday</td><td class="tt-eng"><strong>CLASS 5&amp;6</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 7&amp;8</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 9</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 10</strong><br/>ENG + Grammar (75m)</td></tr>
+      <tr><td class="tt-day">Wednesday</td><td class="tt-art"><strong>CLASS 9</strong><br/>BENG (40)+GEO (35)</td><td class="tt-art"><strong>CLASS 10</strong><br/>BENG (40)+GEO (35)</td><td class="tt-art"><strong>CLASS 5&amp;6</strong><br/>C5: BENG | C6: BENG+GEO/HIS</td><td class="tt-art"><strong>CLASS 7&amp;8</strong><br/>BENG (40)+GEO/HIS (35)</td></tr>
+      <tr><td class="tt-day">Thursday</td><td class="tt-sci"><strong>CLASS 5&amp;6</strong><br/>MATH (40)+POB (35)</td><td class="tt-sci"><strong>CLASS 7&amp;8</strong><br/>MATH (40)+POB (35)</td><td class="tt-sci"><strong>CLASS 9</strong><br/>MATH (40)+LFSC (35)</td><td class="tt-sci"><strong>CLASS 10</strong><br/>MATH (40)+LFSC (35)</td></tr>
+      <tr><td class="tt-day">Friday</td><td class="tt-eng"><strong>CLASS 9</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 10</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 5&amp;6</strong><br/>ENG + Grammar (75m)</td><td class="tt-eng"><strong>CLASS 7&amp;8</strong><br/>ENG + Grammar (75m)</td></tr>
+      <tr><td class="tt-day">Saturday</td><td class="tt-art"><strong>CLASS 5&amp;6</strong><br/>C5: BENG | C6: HIS/GEO+SANS</td><td class="tt-art"><strong>CLASS 7&amp;8</strong><br/>HIS/GEO+SANS+BENG</td><td class="tt-art"><strong>CLASS 9</strong><br/>BENG (40)+HIS (35)</td><td class="tt-art"><strong>CLASS 10</strong><br/>BENG (40)+HIS (35)</td></tr>
+    </tbody></table></div>
+    <div class="tt-cards">
+      <div class="tt-card"><h4>1st Sunday (Eve)</h4>Class 9 &amp; 10: <strong>PHSC + LFSC</strong><br/>Class 5–8: OFF</div>
+      <div class="tt-card"><h4>2nd Sunday (Eve)</h4>Class 9 &amp; 10: <strong>GEO + HIS</strong><br/>Class 5–8: OFF</div>
+      <div class="tt-card"><h4>3rd Sunday</h4><strong>MONTHLY EXAM</strong><br/>All Classes (5 to 10)</div>
+      <div class="tt-card"><h4>4th &amp; 5th Sunday</h4><strong>OFF FOR ALL</strong><br/>Backup slot if needed</div>
+    </div>
+  </section>
+
+  <!-- Tab 8: Permanent Backup & Safety Vault -->
+  <section id="backupTab" class="tab-panel">
+    <div class="panel-grid">
+      <div class="info-card">
+        <h3>Online Backup Settings</h3>
+        <form onsubmit="saveSettings(event)" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="form-group"><label>Teacher Phone (for SMS signatures)</label><input type="text" id="setPhone" required /></div>
+          <div class="form-group"><label>Permanent Backup Email</label><input type="email" id="setEmail" required /></div>
+          <button type="submit" class="btn btn-maroon">Save Settings</button>
+        </form>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-blue" onclick="emailPermanentBackup()">Download + Email Backup</button>
+          <button class="btn btn-copy" onclick="copyBackupJson()">Copy JSON</button>
+          <button class="btn btn-outline" onclick="exportBackup()">Download JSON</button>
+          <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Restore JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+        </div>
+        <div id="lastBackupLabel" style="font-size:0.78rem;color:var(--muted);margin-top:10px;"></div>
+      </div>
+
+      <div class="info-card">
+        <h3>Permanent Auto-Snapshot History (Last 10 Saves)</h3>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
+          Every time you save a student, payment, PDF, exam, or expense, v6 automatically keeps a safety snapshot in your browser so nothing is ever lost.
+        </p>
+        <div id="snapshotList" style="max-height:240px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  VaniVikas Academy Teacher App v6 &bull; Personal Edition (Subhajit Malick) &bull; Permanent Backup: <code>subhajitmalick21@gmail.com</code>
+</footer>
+
+<!-- Add/Edit Student Modal -->
+<div class="modal-backdrop" id="studentModal">
+  <div class="modal">
+    <div class="modal-header"><h2 id="stModalTitle">Add Student</h2><button class="close-btn" onclick="closeModal('studentModal')">&times;</button></div>
+    <form onsubmit="saveStudent(event)">
+      <input type="hidden" id="editStudentId" />
+      <div class="form-grid">
+        <div class="form-group"><label>Student Full Name *</label><input type="text" id="stName" required /></div>
+        <div class="form-group"><label>Batch Roll No.</label><input type="text" id="stRoll" /></div>
+        <div class="form-group"><label>Class *</label>
+          <select id="stClass"><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option></select>
+        </div>
+        <div class="form-group"><label>Monthly Fee (₹) *</label><input type="number" id="stFee" required min="0" step="10" /></div>
+        <div class="form-group"><label>Shift *</label><select id="stShift"><option value="Morning">Morning</option><option value="Evening">Evening</option><option value="Both">Both</option></select></div>
+        <div class="form-group"><label>Board *</label><select id="stBoard"><option value="WBBSE">WBBSE</option><option value="English Medium">English Medium</option></select></div>
+        <div class="form-group"><label>Guardian / Father's Name</label><input type="text" id="stGuardian" /></div>
+        <div class="form-group"><label>Mother's Name</label><input type="text" id="stMother" /></div>
+        <div class="form-group"><label>Primary SMS Phone *</label><input type="tel" id="stPhone" required /></div>
+        <div class="form-group"><label>Alt / Emergency Phone</label><input type="tel" id="stAltPhone" /></div>
+        <div class="form-group"><label>School Name</label><input type="text" id="stSchool" /></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" id="stDob" /></div>
+        <div class="form-group"><label>Admission Date</label><input type="date" id="stAdmission" /></div>
+        <div class="form-group"><label>Village / Address</label><input type="text" id="stAddress" /></div>
+        <div class="form-group full"><label>Subjects Enrolled</label><input type="text" id="stSubjects" placeholder="e.g., English, Math, Science, Bengali, History, Geography" /></div>
+        <div class="form-group full"><label>Academic Notes</label><textarea id="stNotes" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('studentModal')">Cancel</button>
+        <button type="submit" class="btn btn-maroon">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-backdrop" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header"><h2 id="payModalTitle">Update Payment</h2><button class="close-btn" onclick="closeModal('paymentModal')">&times;</button></div>
+    <form onsubmit="savePayment(event)">
+      <input type="hidden" id="payStudentId" /><input type="hidden" id="payMonthIdx" />
+      <div class="form-grid">
+        <div class="form-group"><label>Status</label><select id="payStatus" onchange="onPayStatusChange()"><option value="Paid">Paid</option><option value="Partial">Partial</option><option value="Due">Due</option></select></div>
+        <div class="form-group"><label>Amount Paid (₹)</label><input type="number" id="payAmount" min="0" step="10" required /></div>
+        <div class="form-group"><label>Date</label><input type="date" id="payDate" /></div>
+        <div class="form-group"><label>Mode</label><select id="payMode"><option value="Cash">Cash</option><option value="UPI">UPI</option></select></div>
+        <div class="form-group full"><label>Receipt No.</label><input type="text" id="payReceiptNo" /></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-copy" onclick="copySmsSlipFromModal()">Copy SMS</button>
+        <button type="button" class="btn btn-sms" onclick="sendAutoSmsSlipFromModal()">Auto SMS</button>
+        <button type="button" class="btn btn-outline" onclick="openReceiptFromPayModal()">Print Slip</button>
+        <button type="submit" class="btn btn-maroon">Save Payment</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal">
+    <div class="modal-header no-print"><h2>Official Fee Payment Slip</h2><button class="close-btn" onclick="closeModal('receiptModal')">&times;</button></div>
+    <div class="receipt-box" id="receiptContent"></div>
+    <div class="modal-footer no-print">
+      <button type="button" class="btn btn-copy" id="receiptCopyBtn">Copy SMS</button>
+      <button type="button" class="btn btn-sms" id="receiptSmsBtn">Auto SMS</button>
+      <button type="button" class="btn btn-outline" onclick="closeModal('receiptModal')">Close</button>
+      <button type="button" class="btn btn-maroon" onclick="window.print()">Print Slip</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  const DB_KEY = 'vanivikas_teacher_v6_db';
+  const SNAPSHOT_KEY = 'vanivikas_teacher_v6_snapshots';
+  const LEGACY_KEYS = [
+    'vanivikas_combined_v2_db',
+    'vanivikas_portal_v1_db'
+  ];
+  const LEGACY_V5_LIST_KEYS = [
+    'vanivikas_academy_students_2027_v5',
+    'vanivikas_academy_students_2027_v4',
+    'vanivikas_academy_students_2027_v3',
+    'vanivikas_academy_students_2027_v2',
+    'vanivikas_academy_students_2027_v1'
+  ];
+  const LEGACY_EXP_KEYS = ['vanivikas_academy_expenses_2027_v5', 'vanivikas_academy_expenses_2027_v4'];
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const FULL_MONTHS = MONTHS.map(m => m + ' 2027');
+
+  const DEFAULT_DB = {
+    settings: { academyPhone: '6295337237', backupEmail: 'subhajitmalick21@gmail.com', lastBackup: '' },
+    students: [
+      {
+        id: 'VA-001', roll: '01', name: 'Arjun Das', cls: 'Class 6', shift: 'Evening', board: 'WBBSE',
+        fee: 500, guardian: 'Bikash Das', mother: 'Rina Das', phone: '9876543210', altPhone: '9876543211',
+        school: 'Kusumgram High School', dob: '2014-05-12', admission: '2027-01-02',
+        address: 'Kusumgram', subjects: 'All subjects', notes: 'Strong in math',
+        payments: Array.from({ length: 12 }, (_, i) => i === 0 ? { status: 'Paid', amount: 500, date: '2027-01-05', mode: 'UPI', receiptNo: 'VVA-2701-001' } : { status: 'Due', amount: 0, date: '', mode: 'Cash', receiptNo: '' }),
+        exams: Array.from({ length: 12 }, (_, i) => i === 0 ? { attendance: 'Present', marks: '44/50', remarks: 'Excellent English grammar & writing.' } : { attendance: 'Present', marks: '', remarks: '' })
+      },
+      {
+        id: 'VA-002', roll: '02', name: 'Rohan Mondal', cls: 'Class 9', shift: 'Morning', board: 'WBBSE',
+        fee: 700, guardian: 'Subrata Mondal', mother: 'Mita Mondal', phone: '9876500001', altPhone: '',
+        school: 'Monteswar High School', dob: '2011-08-21', admission: '2027-01-03',
+        address: 'Hurkadanga', subjects: 'English, Math, Science', notes: 'Grammar focus',
+        payments: Array.from({ length: 12 }, (_, i) => i === 0 ? { status: 'Partial', amount: 400, date: '2027-01-06', mode: 'Cash', receiptNo: 'VVA-2701-002' } : { status: 'Due', amount: 0, date: '', mode: 'Cash', receiptNo: '' }),
+        exams: Array.from({ length: 12 }, () => ({ attendance: 'Present', marks: '', remarks: '' }))
+      }
+    ],
+    expenses: [],
+    pdfs: [
+      { id: 1, title: 'English Grammar Starter Pack', subject: 'English', cls: 'All', url: 'https://example.com/english-grammar.pdf', desc: 'Tense, Voice & Narration basics for Classes 5–10.', date: '2027-01-02' }
+    ]
+  };
+
+  function normalizeStudent(s) {
+    const fee = Number(s.fee) || 0;
+    const rawPays = Array.isArray(s.payments) ? s.payments : Array(12).fill(false);
+    const payments = [];
+    for (let i = 0; i < 12; i++) {
+      const p = rawPays[i];
+      if (p && typeof p === 'object' && 'status' in p) {
+        payments.push({ status: p.status || 'Due', amount: Number(p.amount) || 0, date: p.date || '', mode: p.mode || 'Cash', receiptNo: p.receiptNo || '' });
+      } else if (p === true) {
+        payments.push({ status: 'Paid', amount: fee, date: '', mode: 'Cash', receiptNo: '' });
+      } else {
+        payments.push({ status: 'Due', amount: 0, date: '', mode: 'Cash', receiptNo: '' });
+      }
+    }
+    const exams = Array.isArray(s.exams) && s.exams.length === 12
+      ? s.exams
+      : Array.from({ length: 12 }, () => ({ attendance: 'Present', marks: '', remarks: '' }));
+    return {
+      id: s.id || 'VA-001', roll: s.roll || '', name: s.name || '', cls: s.cls || 'Class 5',
+      shift: s.shift || 'Evening', board: s.board || 'WBBSE', fee,
+      guardian: s.guardian || '', mother: s.mother || '', phone: s.phone || '', altPhone: s.altPhone || '',
+      school: s.school || '', dob: s.dob || '', admission: s.admission || '',
+      address: s.address || '', subjects: s.subjects || '', notes: s.notes || '',
+      payments, exams
+    };
+  }
+
+  function loadDB() {
+    try {
+      const existing = localStorage.getItem(DB_KEY);
+      if (existing) {
+        const parsed = JSON.parse(existing);
+        parsed.settings = { ...DEFAULT_DB.settings, ...(parsed.settings || {}) };
+        parsed.students = (parsed.students || []).map(normalizeStudent);
+        parsed.expenses = parsed.expenses || [];
+        parsed.pdfs = parsed.pdfs || [];
+        return parsed;
+      }
+
+      // Auto-merge legacy data WITHOUT deleting anything
+      const merged = JSON.parse(JSON.stringify(DEFAULT_DB));
+      const byId = new Map();
+      let found = false;
+
+      for (const k of LEGACY_KEYS) {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (Array.isArray(obj.students)) obj.students.forEach(s => { const ns = normalizeStudent(s); byId.set(ns.id, ns); });
+          if (Array.isArray(obj.expenses) && obj.expenses.length) merged.expenses = obj.expenses;
+          if (Array.isArray(obj.pdfs) && obj.pdfs.length) merged.pdfs = obj.pdfs;
+          if (obj.settings && obj.settings.academyPhone) merged.settings.academyPhone = obj.settings.academyPhone;
+          found = true;
+        }
+      }
+      for (const k of LEGACY_V5_LIST_KEYS) {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const list = JSON.parse(raw);
+          if (Array.isArray(list) && list.length) {
+            list.forEach(s => { const ns = normalizeStudent(s); byId.set(ns.id, { ...(byId.get(ns.id) || {}), ...ns }); });
+            found = true; break;
+          }
+        }
+      }
+      for (const k of LEGACY_EXP_KEYS) {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const ex = JSON.parse(raw);
+          if (Array.isArray(ex) && ex.length) { merged.expenses = ex; found = true; break; }
+        }
+      }
+      if (found && byId.size > 0) {
+        merged.students = Array.from(byId.values());
+        setTimeout(() => showToast(`Merged ${merged.students.length} students safely from previous versions!`), 350);
+      }
+      localStorage.setItem(DB_KEY, JSON.stringify(merged));
+      return merged;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+  }
+
+  let db = loadDB();
+
+  function saveDB(reason = 'Update') {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+    try {
+      const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
+      snaps.unshift({ ts: new Date().toLocaleString(), reason, count: db.students.length, data: db });
+      localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snaps.slice(0, 10)));
+    } catch (e) {}
+    renderSnapshots();
+  }
+
+  function showToast(msg) {
+    const c = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    c.appendChild(el); setTimeout(() => el.remove(), 3200);
+  }
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function copyText(text, label = 'Copied!') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+    } else fallbackCopy(text, label);
+  }
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(label); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function triggerAutoSms(phone, msg) {
+    window.location.href = `sms:${String(phone || '').replace(/\D/g, '')}?body=${encodeURIComponent(msg)}`;
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); document.getElementById(id).classList.add('active');
+  }
+
+  function init() {
+    const opts = FULL_MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+    document.getElementById('activeMonth').innerHTML = opts;
+    document.getElementById('examMonth').innerHTML = opts;
+    document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('setPhone').value = db.settings.academyPhone;
+    document.getElementById('setEmail').value = db.settings.backupEmail;
+    document.getElementById('hdrEmail').textContent = db.settings.backupEmail;
+    document.getElementById('lastBackupLabel').textContent = db.settings.lastBackup ? `Last backup: ${db.settings.lastBackup}` : 'No manual backup downloaded yet.';
+    renderAll();
+  }
+
+  function renderAll() {
+    const mIdx = parseInt(document.getElementById('activeMonth').value, 10) || 0;
+    const expected = db.students.reduce((s, x) => s + x.fee, 0);
+    let collected = 0, ytd = 0, dueCount = 0;
+    db.students.forEach(s => {
+      s.payments.forEach(p => { if (p.status !== 'Due') ytd += Number(p.amount) || 0; });
+      const pm = s.payments[mIdx];
+      collected += pm.status === 'Due' ? 0 : (Number(pm.amount) || 0);
+      if (pm.status === 'Due') dueCount++;
+    });
+    const totalExp = db.expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    document.getElementById('statTotalStudents').textContent = db.students.length;
+    document.getElementById('statExpectedFees').textContent = '₹' + expected.toLocaleString('en-IN');
+    document.getElementById('statCollected').textContent = '₹' + collected.toLocaleString('en-IN');
+    document.getElementById('statYtdLabel').textContent = 'YTD: ₹' + ytd.toLocaleString('en-IN');
+    document.getElementById('statNetIncome').textContent = '₹' + (ytd - totalExp).toLocaleString('en-IN');
+    document.getElementById('statExpLabel').textContent = 'Expenses: ₹' + totalExp.toLocaleString('en-IN');
+    document.getElementById('statPending').textContent = '₹' + Math.max(0, expected - collected).toLocaleString('en-IN');
+    document.getElementById('statDueCount').textContent = `${dueCount} due`;
+    document.getElementById('statMonthLabel').textContent = FULL_MONTHS[mIdx];
+
+    renderStudents(); renderFees(); renderPdfs(); renderExams(); renderExpenses(); renderSmsList(); renderSnapshots();
+  }
+
+  function renderStudents() {
+    const mIdx = parseInt(document.getElementById('activeMonth').value, 10) || 0;
+    const q = document.getElementById('searchStudent').value.trim().toLowerCase();
+    const cls = document.getElementById('filterClass').value;
+    const shift = document.getElementById('filterShift').value;
+    const list = db.students.filter(s => (!cls || s.cls === cls) && (!shift || s.shift === shift) && (!q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || (s.roll||'').toLowerCase().includes(q) || (s.school||'').toLowerCase().includes(q) || s.phone.includes(q)));
+    document.getElementById('studentsBody').innerHTML = list.map(s => `
+      <tr>
+        <td><strong>${escapeHtml(s.id)}</strong>${s.roll ? `<div><span class="badge badge-roll">Roll ${escapeHtml(s.roll)}</span></div>` : ''}</td>
+        <td><strong>${escapeHtml(s.name)}</strong>${s.school ? `<div style="font-size:0.73rem;color:var(--dark-maroon);">${escapeHtml(s.school)}</div>` : ''}${s.subjects ? `<div style="font-size:0.71rem;color:var(--muted);">${escapeHtml(s.subjects)}</div>` : ''}</td>
+        <td><span class="badge badge-class">${escapeHtml(s.cls)}</span> <span class="badge badge-shift">${escapeHtml(s.shift)}</span> <span class="badge badge-board">${escapeHtml(s.board)}</span></td>
+        <td>${escapeHtml(s.guardian || '—')}${s.mother ? ` / ${escapeHtml(s.mother)}` : ''}<div style="font-size:0.76rem;color:var(--blue-dark);font-weight:600;">${escapeHtml(s.phone)}</div>${s.altPhone ? `<div style="font-size:0.71rem;color:var(--muted);">Alt: ${escapeHtml(s.altPhone)}</div>` : ''}</td>
+        <td><strong>₹${s.fee}</strong></td>
+        <td style="font-size:0.76rem;"><div>Join: ${escapeHtml(s.admission || '—')}</div>${s.dob ? `<div style="color:var(--muted);">DOB: ${escapeHtml(s.dob)}</div>` : ''}</td>
+        <td style="font-size:0.75rem;color:var(--muted);max-width:150px;">${escapeHtml(s.notes || '—')}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn btn-outline btn-sm" onclick="openReceipt('${s.id}', ${mIdx})">Slip</button>
+          <button class="btn btn-copy btn-sm" onclick="copySmsSlip('${s.id}', ${mIdx})">Copy</button>
+          <button class="btn btn-sms btn-sm" onclick="sendAutoSmsSlip('${s.id}', ${mIdx})">SMS</button>
+          <button class="btn btn-outline btn-sm" onclick="openStudentModal('${s.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">Del</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openStudentModal(id = null) {
+    document.getElementById('editStudentId').value = id || '';
+    document.getElementById('stModalTitle').textContent = id ? `Edit Student (${id})` : 'Add New Student';
+    const fields = ['stName','stRoll','stFee','stGuardian','stMother','stPhone','stAltPhone','stSchool','stDob','stAdmission','stAddress','stSubjects','stNotes'];
+    if (id) {
+      const s = db.students.find(x => x.id === id);
+      document.getElementById('stName').value = s.name; document.getElementById('stRoll').value = s.roll || '';
+      document.getElementById('stClass').value = s.cls; document.getElementById('stFee').value = s.fee;
+      document.getElementById('stShift').value = s.shift; document.getElementById('stBoard').value = s.board;
+      document.getElementById('stGuardian').value = s.guardian || ''; document.getElementById('stMother').value = s.mother || '';
+      document.getElementById('stPhone').value = s.phone; document.getElementById('stAltPhone').value = s.altPhone || '';
+      document.getElementById('stSchool').value = s.school || ''; document.getElementById('stDob').value = s.dob || '';
+      document.getElementById('stAdmission').value = s.admission || ''; document.getElementById('stAddress').value = s.address || '';
+      document.getElementById('stSubjects').value = s.subjects || ''; document.getElementById('stNotes').value = s.notes || '';
+    } else {
+      fields.forEach(k => document.getElementById(k).value = '');
+      document.getElementById('stAdmission').value = new Date().toISOString().split('T')[0];
+    }
+    document.getElementById('studentModal').classList.add('open');
+  }
+
+  function saveStudent(e) {
+    e.preventDefault();
+    const editId = document.getElementById('editStudentId').value;
+    const data = {
+      name: document.getElementById('stName').value.trim(), roll: document.getElementById('stRoll').value.trim(),
+      cls: document.getElementById('stClass').value, fee: Number(document.getElementById('stFee').value) || 0,
+      shift: document.getElementById('stShift').value, board: document.getElementById('stBoard').value,
+      guardian: document.getElementById('stGuardian').value.trim(), mother: document.getElementById('stMother').value.trim(),
+      phone: document.getElementById('stPhone').value.trim(), altPhone: document.getElementById('stAltPhone').value.trim(),
+      school: document.getElementById('stSchool').value.trim(), dob: document.getElementById('stDob').value,
+      admission: document.getElementById('stAdmission').value, address: document.getElementById('stAddress').value.trim(),
+      subjects: document.getElementById('stSubjects').value.trim(), notes: document.getElementById('stNotes').value.trim()
+    };
+    if (editId) {
+      const idx = db.students.findIndex(s => s.id === editId);
+      db.students[idx] = { ...db.students[idx], ...data };
+      saveDB(`Edited ${data.name}`); showToast('Student updated!');
+    } else {
+      const num = db.students.reduce((m, s) => Math.max(m, parseInt(s.id.replace(/\D/g,''),10)||0), 0) + 1;
+      const newId = 'VA-' + String(num).padStart(3,'0');
+      db.students.push(normalizeStudent({ id: newId, ...data }));
+      saveDB(`Added ${data.name}`); showToast(`Added ${data.name} (${newId})`);
+    }
+    closeModal('studentModal'); renderAll();
+  }
+
+  function deleteStudent(id) {
+    if (!confirm(`Delete student ${id}? (A snapshot is saved in Permanent Backup.)`)) return;
+    db.students = db.students.filter(s => s.id !== id);
+    saveDB(`Deleted ${id}`); renderAll();
+  }
+
+  function renderFees() {
+    document.getElementById('feesHead').innerHTML = `<tr><th class="sticky-col-1">ID</th><th class="sticky-col-2">Student Name</th><th>Class</th><th>Fee</th>${MONTHS.map(m => `<th style="text-align:center;">${m}</th>`).join('')}<th style="text-align:right;">YTD Paid</th><th style="text-align:right;">YTD Bal.</th></tr>`;
+    const q = document.getElementById('searchFeeStudent').value.trim().toLowerCase();
+    const list = db.students.filter(s => !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
+    document.getElementById('feesBody').innerHTML = list.map(s => {
+      const ytdPaid = s.payments.reduce((sum, p) => sum + (p.status === 'Due' ? 0 : (Number(p.amount) || 0)), 0);
+      const ytdDue = Math.max(0, (s.fee * 12) - ytdPaid);
+      return `<tr>
+        <td class="sticky-col-1"><strong>${escapeHtml(s.id)}</strong></td>
+        <td class="sticky-col-2"><strong>${escapeHtml(s.name)}</strong></td>
+        <td><span class="badge badge-class">${escapeHtml(s.cls)}</span></td>
+        <td>₹${s.fee}</td>
+        ${MONTHS.map((_, i) => {
+          const p = s.payments[i];
+          const b = p.status === 'Paid' ? 'badge-paid' : (p.status === 'Partial' ? 'badge-partial' : 'badge-due');
+          return `<td style="text-align:center;"><span class="badge badge-click ${b}" onclick="openPaymentModal('${s.id}', ${i})">${p.status==='Partial'?'₹'+p.amount:p.status}</span></td>`;
+        }).join('')}
+        <td style="text-align:right;font-weight:700;color:var(--green-txt);">₹${ytdPaid}</td>
+        <td style="text-align:right;font-weight:700;color:var(--red-txt);">₹${ytdDue}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function openPaymentModal(id, mIdx) {
+    const s = db.students.find(x => x.id === id); const p = s.payments[mIdx];
+    document.getElementById('payStudentId').value = id; document.getElementById('payMonthIdx').value = mIdx;
+    document.getElementById('payModalTitle').textContent = `${s.name} — ${FULL_MONTHS[mIdx]}`;
+    document.getElementById('payStatus').value = p.status;
+    document.getElementById('payAmount').value = p.status === 'Due' ? 0 : (p.amount || s.fee);
+    document.getElementById('payDate').value = p.date || new Date().toISOString().split('T')[0];
+    document.getElementById('payMode').value = p.mode || 'Cash';
+    document.getElementById('payReceiptNo').value = p.receiptNo || `VVA-27${String(mIdx+1).padStart(2,'0')}-${s.id.replace('VA-','')}`;
+    document.getElementById('paymentModal').classList.add('open');
+  }
+  function onPayStatusChange() {
+    const s = db.students.find(x => x.id === document.getElementById('payStudentId').value);
+    const st = document.getElementById('payStatus').value;
+    if (st === 'Paid') document.getElementById('payAmount').value = s.fee;
+    else if (st === 'Due') document.getElementById('payAmount').value = 0;
+  }
+  function savePayment(e) {
+    e.preventDefault();
+    const s = db.students.find(x => x.id === document.getElementById('payStudentId').value);
+    const mIdx = parseInt(document.getElementById('payMonthIdx').value, 10);
+    const status = document.getElementById('payStatus').value;
+    s.payments[mIdx] = { status, amount: status === 'Due' ? 0 : (Number(document.getElementById('payAmount').value) || 0), date: document.getElementById('payDate').value, mode: document.getElementById('payMode').value, receiptNo: document.getElementById('payReceiptNo').value.trim() };
+    saveDB(`Fee ${s.id} ${MONTHS[mIdx]}`); closeModal('paymentModal'); renderAll(); showToast('Payment saved!');
+  }
+
+  function buildFeeSms(id, mIdx) {
+    const st = db.students.find(s => s.id === id); const p = st.payments[mIdx];
+    const amt = p.status === 'Due' ? 0 : (Number(p.amount) || 0);
+    const due = Math.max(0, st.fee - amt);
+    if (p.status === 'Due') return `VANIVIKAS ACADEMY - Fee Reminder: ${st.name} (${st.cls}) ${FULL_MONTHS[mIdx]} fee Rs.${due} is due. - Subhajit Malick (${db.settings.academyPhone})`;
+    return `VANIVIKAS ACADEMY - Fee Receipt: ${st.name} (${st.cls}) | ${FULL_MONTHS[mIdx]} | Paid: Rs.${amt} (${p.mode}) | Balance: Rs.${due}. Thank you! - Subhajit Malick (${db.settings.academyPhone})`;
+  }
+  function copySmsSlip(id, mIdx) { copyText(buildFeeSms(id, mIdx), 'Fee SMS copied!'); }
+  function sendAutoSmsSlip(id, mIdx) { const st = db.students.find(s => s.id === id); triggerAutoSms(st.phone, buildFeeSms(id, mIdx)); }
+  function copySmsSlipFromModal() { copySmsSlip(document.getElementById('payStudentId').value, parseInt(document.getElementById('payMonthIdx').value, 10)); }
+  function sendAutoSmsSlipFromModal() { sendAutoSmsSlip(document.getElementById('payStudentId').value, parseInt(document.getElementById('payMonthIdx').value, 10)); }
+  function openReceiptFromPayModal() { openReceipt(document.getElementById('payStudentId').value, parseInt(document.getElementById('payMonthIdx').value, 10)); }
+
+  function openReceipt(id, mIdx) {
+    const st = db.students.find(s => s.id === id); const p = st.payments[mIdx];
+    const paid = p.status === 'Due' ? 0 : (Number(p.amount) || 0);
+    const bal = Math.max(0, st.fee - paid);
+    document.getElementById('receiptContent').innerHTML = `
+      <div class="receipt-head"><h3>VANIVIKAS ACADEMY</h3><p>Purba Bardhaman, West Bengal &bull; Subhajit Malick &bull; ${escapeHtml(db.settings.academyPhone)}</p><span class="receipt-tag">OFFICIAL FEE PAYMENT SLIP</span></div>
+      <div class="receipt-grid">
+        <div><strong>Receipt No:</strong> ${escapeHtml(p.receiptNo || 'VVA-'+st.id)}</div><div><strong>Date:</strong> ${escapeHtml(p.date || '—')}</div>
+        <div><strong>Student:</strong> ${escapeHtml(st.name)} (${escapeHtml(st.id)})</div><div><strong>Month:</strong> ${FULL_MONTHS[mIdx]}</div>
+        <div><strong>Class &amp; Shift:</strong> ${escapeHtml(st.cls)} (${escapeHtml(st.shift)})</div><div><strong>Phone:</strong> ${escapeHtml(st.phone)}</div>
+      </div>
+      <div class="receipt-row"><span>Monthly Tuition Fee</span><strong>₹${st.fee}</strong></div>
+      <div class="receipt-row"><span>Amount Paid (${escapeHtml(p.mode)})</span><strong style="color:var(--green-txt);">₹${paid}</strong></div>
+      <div class="receipt-total"><span>Balance Due</span><span style="color:${bal>0?'var(--red-txt)':'var(--green-txt)'};">₹${bal}</span></div>
+      <div class="receipt-sign"><span>Guardian Signature</span><span>Subhajit Malick</span></div>`;
+    document.getElementById('receiptCopyBtn').onclick = () => copySmsSlip(id, mIdx);
+    document.getElementById('receiptSmsBtn').onclick = () => sendAutoSmsSlip(id, mIdx);
+    document.getElementById('receiptModal').classList.add('open');
+  }
+
+  /* PDFs */
+  function addPdf(e) {
+    e.preventDefault();
+    db.pdfs.unshift({ id: Date.now(), title: document.getElementById('pdfTitle').value.trim(), subject: document.getElementById('pdfSubject').value.trim(), cls: document.getElementById('pdfClass').value, url: document.getElementById('pdfUrl').value.trim(), desc: document.getElementById('pdfDesc').value.trim(), date: new Date().toISOString().split('T')[0] });
+    e.target.reset(); saveDB('Added PDF'); renderPdfs(); showToast('PDF saved!');
+  }
+  function deletePdf(id) { db.pdfs = db.pdfs.filter(p => p.id !== id); saveDB('Deleted PDF'); renderPdfs(); }
+  function renderPdfs() {
+    document.getElementById('pdfGrid').innerHTML = db.pdfs.length ? db.pdfs.map(p => `
+      <div class="pdf-card">
+        <div class="pdf-meta"><span class="badge badge-class">${escapeHtml(p.cls)}</span> <span class="badge badge-shift">${escapeHtml(p.subject)}</span></div>
+        <h4>${escapeHtml(p.title)}</h4><p style="font-size:0.8rem;color:var(--muted);">${escapeHtml(p.desc || '')}</p>
+        <div style="display:flex;gap:8px;margin-top:auto;"><a href="${escapeHtml(p.url)}" target="_blank" class="btn btn-blue btn-sm">Open PDF</a><button class="btn btn-danger btn-sm" onclick="deletePdf(${p.id})">Delete</button></div>
+      </div>`).join('') : `<div class="info-card">No PDFs saved yet.</div>`;
+  }
+
+  /* Exams */
+  function renderExams() {
+    const mIdx = parseInt(document.getElementById('examMonth').value, 10) || 0;
+    document.getElementById('examsBody').innerHTML = db.students.map(s => {
+      const ex = s.exams[mIdx];
+      return `<tr>
+        <td><strong>${escapeHtml(s.id)}</strong></td><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(s.cls)}</td>
+        <td><select onchange="updateExam('${s.id}', ${mIdx}, 'attendance', this.value)"><option value="Present" ${ex.attendance==='Present'?'selected':''}>Present</option><option value="Absent" ${ex.attendance==='Absent'?'selected':''}>Absent</option></select></td>
+        <td><input type="text" value="${escapeHtml(ex.marks)}" placeholder="42/50" style="width:95px;" onchange="updateExam('${s.id}', ${mIdx}, 'marks', this.value)" /></td>
+        <td><input type="text" value="${escapeHtml(ex.remarks)}" placeholder="Remarks..." onchange="updateExam('${s.id}', ${mIdx}, 'remarks', this.value)" /></td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn btn-copy btn-sm" onclick="copyText('VANIVIKAS ACADEMY - ${FULL_MONTHS[mIdx]} Result: ${s.name} | Marks: ${ex.marks||'Pending'} | ${ex.remarks||''}', 'Exam SMS copied!')">Copy</button>
+          <button class="btn btn-sms btn-sm" onclick="triggerAutoSms('${s.phone}', 'VANIVIKAS ACADEMY - ${FULL_MONTHS[mIdx]} Result: ${s.name} | Marks: ${ex.marks||'Pending'} | ${ex.remarks||''}')">SMS</button>
+        </td></tr>`;
+    }).join('');
+  }
+  function updateExam(id, mIdx, f, v) { const s = db.students.find(x => x.id === id); s.exams[mIdx][f] = v; saveDB('Exam updated'); showToast('Exam saved!'); }
+
+  /* Expenses */
+  function addExpense(e) {
+    e.preventDefault();
+    db.expenses.unshift({ id: Date.now(), title: document.getElementById('expTitle').value.trim(), amount: Number(document.getElementById('expAmount').value) || 0, date: document.getElementById('expDate').value, cat: document.getElementById('expCategory').value });
+    document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = '';
+    saveDB('Added expense'); renderAll(); showToast('Expense recorded.');
+  }
+  function deleteExpense(id) { db.expenses = db.expenses.filter(x => x.id !== id); saveDB('Deleted expense'); renderAll(); }
+  function renderExpenses() {
+    document.getElementById('expenseList').innerHTML = db.expenses.length ? db.expenses.map(x => `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #efe4cc;padding:7px 0;font-size:0.84rem;">
+        <div><strong>${escapeHtml(x.title)}</strong><div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(x.date)} • ${escapeHtml(x.cat)}</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red-txt);">₹${x.amount}</strong><button class="btn btn-danger btn-sm" onclick="deleteExpense(${x.id})">&times;</button></div>
+      </div>`).join('') : `<p style="color:var(--muted);font-size:0.84rem;">No expenses recorded yet.</p>`;
+  }
+
+  /* SMS */
+  function fillHolidayTpl() { document.getElementById('smsBody').value = `VANIVIKAS ACADEMY Notice: Classes will remain closed tomorrow. Regular schedule resumes next class day. - Subhajit Malick (${db.settings.academyPhone})`; }
+  function fillExamTpl() { document.getElementById('smsBody').value = `VANIVIKAS ACADEMY Notice: Monthly 3rd-Sunday Exam will be held this Sunday. Please arrive on time. - Subhajit Malick (${db.settings.academyPhone})`; }
+  function fillFeeTpl() { document.getElementById('smsBody').value = `VANIVIKAS ACADEMY Reminder: Kindly clear pending tuition fees for this month. Thank you! - Subhajit Malick (${db.settings.academyPhone})`; }
+  function renderSmsList() {
+    const cls = document.getElementById('smsClass').value;
+    const list = db.students.filter(s => cls === 'All' || s.cls === cls);
+    document.getElementById('smsList').innerHTML = list.map(s => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--cream);border:1px solid var(--border);border-radius:6px;font-size:0.82rem;">
+        <div><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.cls)}) &bull; ${escapeHtml(s.phone)}</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-copy btn-sm" onclick="copyText(document.getElementById('smsBody').value.trim(), 'Copied for ${escapeHtml(s.name)}')">Copy</button>
+          <button class="btn btn-sms btn-sm" onclick="triggerAutoSms('${s.phone}', document.getElementById('smsBody').value.trim())">Auto SMS</button>
+        </div>
+      </div>`).join('');
+  }
+
+  /* Permanent Backup & Snapshots */
+  function saveSettings(e) {
+    e.preventDefault();
+    db.settings.academyPhone = document.getElementById('setPhone').value.trim();
+    db.settings.backupEmail = document.getElementById('setEmail').value.trim();
+    document.getElementById('hdrEmail').textContent = db.settings.backupEmail;
+    saveDB('Updated settings'); showToast('Settings saved!');
+  }
+  function exportBackup() {
+    const stamp = new Date().toISOString().split('T')[0];
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `VaniVikas_Teacher_v6_Backup_${stamp}.json`; a.click();
+    db.settings.lastBackup = new Date().toLocaleString(); localStorage.setItem(DB_KEY, JSON.stringify(db));
+    document.getElementById('lastBackupLabel').textContent = `Last backup: ${db.settings.lastBackup}`;
+    showToast('Backup JSON downloaded!');
+  }
+  function copyBackupJson() { copyText(JSON.stringify(db), 'Full JSON backup copied!'); }
+  function emailPermanentBackup() {
+    exportBackup();
+    const subject = encodeURIComponent(`VaniVikas Academy Teacher v6 Backup (${new Date().toISOString().split('T')[0]})`);
+    const body = encodeURIComponent(`Hello Subhajit,\n\nAttached is your permanent VaniVikas Academy Teacher App v6 backup.\nStudents: ${db.students.length} | PDFs: ${db.pdfs.length} | Expenses: ${db.expenses.length}\n\nPlease attach the downloaded JSON file before sending.`);
+    window.location.href = `mailto:${db.settings.backupEmail}?subject=${subject}&body=${body}`;
+  }
+  function importBackup(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (Array.isArray(parsed.students)) {
+          db = { ...DEFAULT_DB, ...parsed, students: parsed.students.map(normalizeStudent) };
+          saveDB('Restored JSON backup'); init(); showToast('Backup restored!');
+        }
+      } catch (err) { alert('Invalid JSON file.'); }
+      e.target.value = '';
+    };
+    r.readAsText(file);
+  }
+  function renderSnapshots() {
+    const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
+    document.getElementById('snapshotCountBadge').textContent = snaps.length ? `(${snaps.length} auto-snapshots saved)` : '';
+    document.getElementById('snapshotList').innerHTML = snaps.length ? snaps.map((sn, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #efe4cc;padding:7px 0;font-size:0.8rem;">
+        <div><strong>${escapeHtml(sn.reason)}</strong> (${sn.count} students)<div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(sn.ts)}</div></div>
+        <button class="btn btn-outline btn-sm" onclick="restoreSnapshot(${i})">Restore</button>
+      </div>`).join('') : `<p style="color:var(--muted);font-size:0.82rem;">Snapshots will appear here automatically after your first edit.</p>`;
+  }
+  function restoreSnapshot(idx) {
+    const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
+    if (!snaps[idx] || !confirm(`Restore snapshot from ${snaps[idx].ts}?`)) return;
+    db = snaps[idx].data; saveDB('Restored snapshot'); init(); showToast('Snapshot restored!');
+  }
+  function exportCSV() {
+    const headers = ['ID','Roll','Name','Class','Shift','Board','School','Guardian','Mother','Phone','Alt Phone','DOB','Admission','Subjects','Fee',...FULL_MONTHS];
+    const rows = db.students.map(s => [s.id,s.roll,s.name,s.cls,s.shift,s.board,s.school,s.guardian,s.mother,s.phone,s.altPhone,s.dob,s.admission,s.subjects,s.fee,...s.payments.map(p=>p.status==='Partial'?`Partial (${p.amount})`:p.status)].map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(','));
+    const blob = new Blob(['\uFEFF' + [headers.join(','),...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'VaniVikas_Teacher_v6_Fees_2027.csv'; a.click();
+    showToast('Exported CSV!');
+  }
+
+  init();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

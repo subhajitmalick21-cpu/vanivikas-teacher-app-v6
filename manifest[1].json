@@ -1,0 +1,19 @@
+{
+  "name": "VaniVikas Academy — Teacher App v6",
+  "short_name": "VaniVikas v6",
+  "description": "Personal Teacher App with Offline SMS, Monthly Fees, PDF Library, 3rd-Sunday Exams & Permanent Backup.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF8EE",
+  "theme_color": "#6E0D25",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
